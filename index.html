@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кібер-монстри: Класифікація сучасних загроз та методи їх уникнення (10 клас)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-night: #1E1924;
+      --bg-forest: #241E2B;
+      --card-bg: #2B2334;
+      --card-hover: #352B40;
+      --card-border: #433752;
+      --orange: #F26522;
+      --orange-dark: #C84B11;
+      --peach: #FFB37B;
+      --teal: #1CC6C2;
+      --teal-dark: #129693;
+      --cream: #FFF8F0;
+      --text-muted: #C7BBD6;
+      --danger: #FF5C77;
+      --success: #3CD070;
+      --warning: #FFC857;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-night);
+      color: var(--cream);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(28, 198, 194, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(242, 101, 34, 0.09) 0%, transparent 40%);
+    }
+
+    body.board-mode {
+      font-size: 1.25rem;
+    }
+
+    body.board-mode .hide-on-board {
+      display: none !important;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Rubik', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Progress bar */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--orange), var(--peach));
+      z-index: 1000;
+      transition: width 0.15s ease-out;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(30, 25, 36, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--card-border);
+      padding: 0.85rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--cream);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 0 var(--orange-dark);
+    }
+
+    .brand-title {
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    nav.nav-links {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    nav.nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+
+    nav.nav-links a:hover,
+    nav.nav-links a.active {
+      color: var(--cream);
+      background: var(--card-bg);
+    }
+
+    .btn-3d {
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      padding: 0.65rem 1.25rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.12s, box-shadow 0.12s, filter 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-3d:active {
+      transform: translateY(3px);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: var(--cream);
+      box-shadow: 0 4px 0 var(--orange-dark);
+    }
+
+    .btn-orange:active {
+      box-shadow: 0 1px 0 var(--orange-dark);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #141118;
+      box-shadow: 0 4px 0 var(--teal-dark);
+    }
+
+    .btn-teal:active {
+      box-shadow: 0 1px 0 var(--teal-dark);
+    }
+
+    .btn-ghost {
+      background: var(--card-bg);
+      color: var(--cream);
+      border: 2px solid var(--card-border);
+      box-shadow: 0 4px 0 #16121B;
+    }
+
+    .btn-ghost:active {
+      box-shadow: 0 1px 0 #16121B;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+      scroll-margin-top: 90px;
+    }
+
+    /* Hero Section with Night Forest & Monsters */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(180deg, #17131D 0%, #261F2F 100%);
+      border: 3px solid var(--card-border);
+      border-radius: 32px;
+      padding: 2.5rem 2.5rem 0;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: end;
+    }
+
+    /* Decorative cobwebs in corners */
+    .cobweb-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 160px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .cobweb-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 140px;
+      opacity: 0.22;
+      transform: scaleX(-1);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      padding-bottom: 2.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lesson-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(28, 198, 194, 0.16);
+      border: 2px solid var(--teal);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--cream);
+    }
+
+    .hero-content h1 span {
+      color: var(--orange);
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .lesson-passport {
+      background: rgba(30, 25, 36, 0.78);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.3rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .passport-item strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--peach);
+      letter-spacing: 0.04em;
+    }
+
+    .passport-item span {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .hero-illustration {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .hero-illustration svg {
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-tag {
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      color: var(--cream);
+    }
+
+    /* Theory Intro Cards */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 2rem;
+    }
+
+    .theory-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: 0 8px 0 rgba(18, 14, 23, 0.65);
+    }
+
+    .theory-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .theory-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+      color: var(--peach);
+    }
+
+    .theory-card p, .theory-card li {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .theory-card ul {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .theory-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Bestiary Controls */
+    .bestiary-toolbar {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--card-border);
+      background: var(--bg-night);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .filter-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--cream);
+      box-shadow: 0 3px 0 var(--orange-dark);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--card-border);
+      background: var(--bg-night);
+      color: var(--cream);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .studied-counter {
+      background: rgba(28, 198, 194, 0.14);
+      border: 2px solid var(--teal);
+      color: var(--teal);
+      padding: 0.45rem 0.95rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Monster Cards Grid */
+    .monsters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .monster-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: transform 0.2s, border-color 0.2s;
+      box-shadow: 0 8px 0 rgba(16, 12, 22, 0.7);
+      position: relative;
+    }
+
+    .monster-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--peach);
+    }
+
+    .monster-card.studied {
+      border-color: var(--teal);
+    }
+
+    .monster-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .monster-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
+      background: var(--bg-night);
+      border: 2px solid var(--card-border);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .monster-meta {
+      flex: 1;
+    }
+
+    .cat-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 8px;
+      margin-bottom: 0.3rem;
+    }
+
+    .cat-malware { background: rgba(242, 101, 34, 0.2); color: var(--peach); }
+    .cat-social { background: rgba(28, 198, 194, 0.2); color: var(--teal); }
+    .cat-network { background: rgba(255, 200, 87, 0.2); color: var(--warning); }
+
+    .monster-meta h3 {
+      font-size: 1.22rem;
+      line-height: 1.25;
+      color: var(--cream);
+    }
+
+    .danger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: rgba(22, 18, 28, 0.55);
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+    }
+
+    .danger-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #473B57;
+    }
+
+    .dot.active {
+      background: var(--orange);
+      box-shadow: 0 0 6px var(--orange);
+    }
+
+    .monster-block {
+      font-size: 0.94rem;
+    }
+
+    .monster-block strong {
+      color: var(--peach);
+      display: block;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.15rem;
+    }
+
+    .monster-block p {
+      color: var(--cream);
+    }
+
+    .shield-box {
+      background: rgba(28, 198, 194, 0.12);
+      border: 1.5px solid rgba(28, 198, 194, 0.45);
+      border-radius: 14px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.92rem;
+    }
+
+    .shield-box strong {
+      color: var(--teal);
+      display: block;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .study-toggle {
+      margin-top: auto;
+      width: 100%;
+      padding: 0.55rem;
+      border-radius: 12px;
+      border: 2px solid var(--card-border);
+      background: var(--bg-night);
+      color: var(--cream);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .monster-card.studied .study-toggle {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #141118;
+    }
+
+    /* Arsenal Section */
+    .arsenal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .arsenal-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: 0 8px 0 rgba(16, 12, 22, 0.7);
+    }
+
+    .arsenal-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+      color: var(--cream);
+    }
+
+    .hygiene-list {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .hygiene-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--bg-night);
+      padding: 0.75rem 0.95rem;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .hygiene-item:hover {
+      border-color: var(--card-border);
+    }
+
+    .hygiene-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--teal);
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .rank-banner {
+      margin-top: 1.1rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      background: rgba(242, 101, 34, 0.16);
+      border: 2px solid var(--orange);
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Password Lab */
+    .pwd-input-wrap {
+      display: flex;
+      gap: 0.6rem;
+      margin: 1rem 0;
+    }
+
+    .pwd-input-wrap input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+      border: 2px solid var(--card-border);
+      background: var(--bg-night);
+      color: var(--cream);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .meter-bar {
+      height: 12px;
+      background: var(--bg-night);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+      border: 1px solid var(--card-border);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--danger);
+      transition: width 0.25s, background 0.25s;
+    }
+
+    .pwd-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-box {
+      background: var(--bg-night);
+      padding: 0.75rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--card-border);
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stat-box strong {
+      font-size: 1.05rem;
+      color: var(--teal);
+    }
+
+    .backup-321 {
+      background: rgba(28, 198, 194, 0.1);
+      border: 2px dashed var(--teal);
+      border-radius: 16px;
+      padding: 1rem;
+    }
+
+    .backup-321 h4 {
+      color: var(--teal);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Cases Simulator */
+    .cases-wrapper {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      box-shadow: 0 8px 0 rgba(16, 12, 22, 0.7);
+    }
+
+    .case-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+
+    .case-tab {
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--card-border);
+      background: var(--bg-night);
+      color: var(--text-muted);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .case-tab.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #141118;
+    }
+
+    .case-tab.solved {
+      border-color: var(--success);
+    }
+
+    .case-scenario {
+      background: var(--bg-night);
+      border-left: 5px solid var(--orange);
+      padding: 1.25rem;
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .case-options {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .case-opt-btn {
+      text-align: left;
+      padding: 0.95rem 1.15rem;
+      border-radius: 14px;
+      border: 2px solid var(--card-border);
+      background: var(--card-hover);
+      color: var(--cream);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .case-opt-btn:hover {
+      border-color: var(--peach);
+    }
+
+    .case-opt-btn.correct {
+      background: rgba(60, 208, 112, 0.2);
+      border-color: var(--success);
+    }
+
+    .case-opt-btn.wrong {
+      background: rgba(255, 92, 119, 0.2);
+      border-color: var(--danger);
+    }
+
+    .case-feedback {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      display: none;
+      font-weight: 600;
+    }
+
+    /* Quiz & Certificate */
+    .quiz-container {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: 0 8px 0 rgba(16, 12, 22, 0.7);
+    }
+
+    .quiz-question {
+      background: var(--bg-night);
+      border: 2px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .quiz-question h4 {
+      margin-bottom: 0.85rem;
+      font-size: 1.08rem;
+      color: var(--peach);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      background: var(--card-bg);
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--card-border);
+    }
+
+    .quiz-option input {
+      accent-color: var(--orange);
+      width: 18px;
+      height: 18px;
+    }
+
+    .quiz-result-box {
+      margin-top: 1.75rem;
+      padding: 1.5rem;
+      border-radius: 20px;
+      background: var(--bg-night);
+      border: 2px solid var(--teal);
+      display: none;
+    }
+
+    .cert-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      align-items: center;
+    }
+
+    .cert-form input {
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--cream);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      min-width: 240px;
+    }
+
+    #cert-canvas {
+      display: none;
+      max-width: 100%;
+      border-radius: 18px;
+      margin-top: 1.25rem;
+      border: 3px solid var(--orange);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 2px solid var(--card-border);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+        padding: 1.8rem 1.5rem 0;
+      }
+      .lesson-passport {
+        grid-template-columns: 1fr;
+      }
+      .arsenal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <div class="brand-badge">👾</div>
+        <div>
+          <span class="brand-title">КІБЕР-МОНСТРИ</span>
+          <span class="brand-sub">Інформатика • 10 клас</span>
+        </div>
+      </a>
+
+      <nav class="nav-links hide-on-board">
+        <a href="#theory">Теорія</a>
+        <a href="#bestiary">Бестіарій (18)</a>
+        <a href="#arsenal">Арсенал захисту</a>
+        <a href="#cases">Кейси</a>
+        <a href="#quiz">Тест 12 балів</a>
+      </nav>
+
+      <button id="board-toggle" class="btn-3d btn-ghost" title="Збільшити шрифт для проєктора">
+        🖥️ Режим дошки
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero-banner">
+      <!-- Cobwebs -->
+      <svg class="cobweb-left" viewBox="0 0 160 160" fill="none" stroke="#FFF8F0" stroke-width="1.6">
+        <path d="M0 0 L150 30 M0 0 L125 95 M0 0 L80 140 M0 0 L25 155" />
+        <path d="M35 7 Q30 28 18 35 Q10 40 0 42" />
+        <path d="M75 15 Q65 55 42 72 Q22 86 0 90" />
+        <path d="M115 23 Q100 82 64 110 Q34 130 0 135" />
+      </svg>
+      <svg class="cobweb-right" viewBox="0 0 160 160" fill="none" stroke="#FFF8F0" stroke-width="1.6">
+        <path d="M0 0 L150 30 M0 0 L125 95 M0 0 L80 140 M0 0 L25 155" />
+        <path d="M40 8 Q34 32 19 40 Q10 45 0 48" />
+        <path d="M88 18 Q76 66 48 86 Q25 102 0 106" />
+      </svg>
+
+      <div class="hero-content">
+        <div class="lesson-pill">🛡️ Інтерактивний урок інформатики • 10 клас</div>
+        <h1><span>Кібер-монстри:</span> Класифікація сучасних загроз та методи їх уникнення</h1>
+        <p>
+          Познайомся з 18 цифровими чудовиськами, які полюють на паролі, акаунти, гроші та пристрої в мережі. Дізнайся, як розпізнати їхні пастки та побудувати надійний кіберщит.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#bestiary" class="btn-3d btn-orange">👾 Відкрити бестіарій</a>
+          <a href="#cases" class="btn-3d btn-teal">🎯 Пройти тренажер</a>
+        </div>
+
+        <div class="lesson-passport">
+          <div class="passport-item">
+            <strong>Мета уроку</strong>
+            <span>Навчитися класифікувати кіберзагрози та протидіяти їм</span>
+          </div>
+          <div class="passport-item">
+            <strong>Ключові компетентності</strong>
+            <span>Інформаційно-комунікаційна та безпекова грамотність</span>
+          </div>
+          <div class="passport-item">
+            <strong>Результат учня</strong>
+            <span>Оцінка за 12-бальною шкалою + іменний сертифікат</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Cute Monsters Group SVG matching reference -->
+      <div class="hero-illustration">
+        <svg viewBox="0 0 440 310" xmlns="http://www.w3.org/2000/svg">
+          <!-- Spooky background trees silhouettes -->
+          <path d="M15 310 L25 180 L5 140 L18 135 L32 170 L45 120 L55 125 L40 185 L52 310 Z" fill="#14101A" opacity="0.65"/>
+          <path d="M385 310 L395 165 L372 125 L383 118 L402 155 L420 110 L430 116 L410 175 L422 310 Z" fill="#14101A" opacity="0.65"/>
+
+          <!-- LEFT MONSTER: Fluffy Teal Monster with Striped Horns -->
+          <g transform="translate(15, 95)">
+            <!-- Striped Horns -->
+            <path d="M42 52 Q28 22 45 5 Q56 26 58 50 Z" fill="#F26522"/>
+            <path d="M36 36 L52 32 M38 22 L49 19" stroke="#FFB37B" stroke-width="4" stroke-linecap="round"/>
+            <path d="M118 52 Q132 22 115 5 Q104 26 102 50 Z" fill="#F26522"/>
+            <path d="M124 36 L108 32 M122 22 L111 19" stroke="#FFB37B" stroke-width="4" stroke-linecap="round"/>
+            <!-- Legs -->
+            <rect x="62" y="168" width="9" height="32" rx="4" fill="#F26522"/>
+            <rect x="89" y="168" width="9" height="32" rx="4" fill="#F26522"/>
+            <ellipse cx="62" cy="200" rx="11" ry="5" fill="#F26522"/>
+            <ellipse cx="94" cy="200" rx="11" ry="5" fill="#F26522"/>
+            <!-- Arms -->
+            <path d="M24 115 Q5 125 12 142" stroke="#FFB37B" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M136 115 Q155 105 162 92" stroke="#FFB37B" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <!-- Spiky Fluffy Body -->
+            <polygon points="80,35 92,45 108,38 114,52 132,52 130,68 146,76 138,92 150,106 136,118 144,135 126,142 128,160 110,160 104,175 88,168 80,180 72,168 56,175 50,160 32,160 34,142 16,135 24,118 10,106 22,92 14,76 30,68 28,52 46,52 52,38 68,45" fill="#1CC6C2"/>
+            <!-- Happy Eyes & Eyebrows -->
+            <path d="M55 86 Q63 79 71 85" stroke="#1E1924" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M89 85 Q97 79 105 86" stroke="#1E1924" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M57 102 Q64 93 71 102" stroke="#1E1924" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M89 102 Q96 93 103 102" stroke="#1E1924" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- Big Smile -->
+            <path d="M62 118 Q80 142 98 118 Z" fill="#FFF8F0"/>
+          </g>
+
+          <!-- CENTER MONSTER: Tall Orange Monster with Zigzag Horns -->
+          <g transform="translate(145, 22)">
+            <!-- Zigzag Striped Horns -->
+            <path d="M44 58 L24 44 L34 26 L16 12 L32 8 L48 26 L40 42 L56 54 Z" fill="#F26522"/>
+            <path d="M27 38 L42 36 M22 18 L36 16" stroke="#FFB37B" stroke-width="4"/>
+            <path d="M106 58 L126 44 L116 26 L134 12 L118 8 L102 26 L110 42 L94 54 Z" fill="#F26522"/>
+            <path d="M123 38 L108 36 M128 18 L114 16" stroke="#FFB37B" stroke-width="4"/>
+            <!-- Hair tuft -->
+            <path d="M70 34 L73 20 L77 33 L82 22 L83 35" stroke="#F26522" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <!-- Legs -->
+            <rect x="52" y="218" width="14" height="52" rx="6" fill="#F26522"/>
+            <rect x="84" y="218" width="14" height="52" rx="6" fill="#F26522"/>
+            <path d="M42 272 Q58 258 68 272 Z" fill="#F26522"/>
+            <path d="M82 272 Q92 258 108 272 Z" fill="#F26522"/>
+            <!-- Arms on hips -->
+            <path d="M35 128 Q8 152 38 175" stroke="#F26522" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <path d="M115 128 Q142 152 112 175" stroke="#F26522" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <!-- Torso -->
+            <ellipse cx="75" cy="172" rx="46" ry="58" fill="#F26522"/>
+            <!-- Peach Belly -->
+            <ellipse cx="75" cy="178" rx="31" ry="42" fill="#FFB37B"/>
+            <path d="M73 196 Q75 200 77 196" stroke="#C84B11" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Head -->
+            <rect x="37" y="34" width="76" height="84" rx="38" fill="#F26522"/>
+            <!-- Worried Eyebrows & Eyes -->
+            <path d="M52 63 Q60 58 67 62" stroke="#1E1924" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M82 58 Q91 65 99 61" stroke="#1E1924" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="61" cy="76" rx="4.5" ry="6.5" fill="#1E1924"/>
+            <ellipse cx="89" cy="76" rx="4.5" ry="6.5" fill="#1E1924"/>
+            <!-- Wavy Mouth -->
+            <path d="M62 98 Q75 92 88 99 Q75 103 62 98 Z" fill="#FFF8F0"/>
+          </g>
+
+          <!-- RIGHT MONSTER: Teal Antenna Monster with Pom-Pom Tail -->
+          <g transform="translate(278, 78)">
+            <!-- Curled Antennae -->
+            <path d="M52 58 Q38 25 22 30" stroke="#1CC6C2" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="31" r="5" fill="#1CC6C2"/>
+            <path d="M88 58 Q102 25 118 30" stroke="#1CC6C2" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="120" cy="31" r="5" fill="#1CC6C2"/>
+            <!-- Pom-Pom Tail -->
+            <path d="M112 165 Q152 150 142 82" stroke="#1CC6C2" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="141" cy="76" r="11" fill="#1CC6C2"/>
+            <!-- Legs -->
+            <rect x="48" y="185" width="14" height="32" rx="6" fill="#1CC6C2"/>
+            <rect x="78" y="185" width="14" height="32" rx="6" fill="#1CC6C2"/>
+            <!-- Arms -->
+            <path d="M30 122 L8 112" stroke="#129693" stroke-width="11" stroke-linecap="round"/>
+            <path d="M110 125 L122 156" stroke="#1CC6C2" stroke-width="11" stroke-linecap="round"/>
+            <!-- Pear-shaped Body -->
+            <path d="M34 95 C34 52, 106 52, 106 95 C116 140, 118 195, 70 195 C22 195, 24 140, 34 95 Z" fill="#1CC6C2"/>
+            <!-- Belly -->
+            <ellipse cx="70" cy="152" rx="28" ry="34" fill="#9AF2EF"/>
+            <circle cx="70" cy="166" r="2.2" fill="#129693"/>
+            <!-- Smug Eyes & Smile -->
+            <path d="M48 82 Q56 75 64 81" stroke="#1E1924" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M76 81 Q84 75 92 82" stroke="#1E1924" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="57" cy="92" rx="4.5" ry="5.5" fill="#1E1924"/>
+            <ellipse cx="83" cy="92" rx="4.5" ry="5.5" fill="#1E1924"/>
+            <path d="M58 112 Q72 122 86 110 Q72 115 58 112 Z" fill="#FFF8F0"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- THEORY SECTION -->
+    <section id="theory">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Розділ 1 • Теоретичний фундамент</span>
+          <h2>Анатомія сучасних кіберзагроз</h2>
+        </div>
+      </div>
+
+      <div class="theory-grid">
+        <div class="theory-card">
+          <div class="theory-icon" style="background: rgba(242,101,34,0.2); color: var(--orange);">🧬</div>
+          <h3>Що таке кіберзагроза?</h3>
+          <p>
+            <strong>Кіберзагроза</strong> — це будь-яка потенційна небезпека або зловмисна дія, спрямована на порушення конфіденційності, цілісності чи доступності (тріада <strong>CIA</strong>) інформаційних систем, мереж і персональних даних користувача.
+          </p>
+        </div>
+
+        <div class="theory-card">
+          <div class="theory-icon" style="background: rgba(28,198,194,0.2); color: var(--teal);">🗂️</div>
+          <h3>3 головні родини монстрів</h3>
+          <ul>
+            <li><strong>Malware (Шкідливе ПЗ):</strong> програми, що проникають у пристрій для шпигунства, шифрування або руйнування.</li>
+            <li><strong>Соціальна інженерія:</strong> психологічні маніпуляції людиною («злам людини, а не коду»).</li>
+            <li><strong>Мережеві та вебзагрози:</strong> перехоплення трафіку, DDoS-атаки та експлойти вразливостей.</li>
+          </ul>
+        </div>
+
+        <div class="theory-card">
+          <div class="theory-icon" style="background: rgba(255,200,87,0.2); color: var(--warning);">🎯</div>
+          <h3>Навіщо це зловмисникам?</h3>
+          <ul>
+            <li><strong>Фінансова вигода:</strong> викрадення коштів з карток, викуп за дані (Ransomware).</li>
+            <li><strong>Крадіжка цифрової ідентичності:</strong> викрадення акаунтів Telegram, Instagram, Steam.</li>
+            <li><strong>Кібершпигунство та диверсії:</strong> атаки на державну та критичну інфраструктуру.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BESTIARY SECTION -->
+    <section id="bestiary">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Розділ 2 • Інтерактивна енциклопедія</span>
+          <h2>Бестіарій кібер-монстрів (18 досьє)</h2>
+        </div>
+        <div class="studied-counter" id="studied-counter">Вивчено: 0 / 18</div>
+      </div>
+
+      <div class="bestiary-toolbar">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-btn active" data-filter="all">Усі монстри (18)</button>
+          <button class="filter-btn" data-filter="malware">🦠 Шкідливе ПЗ (8)</button>
+          <button class="filter-btn" data-filter="social">🎭 Соціальна інженерія (6)</button>
+          <button class="filter-btn" data-filter="network">🌐 Мережеві загрози (4)</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="monster-search" placeholder="🔍 Пошук за назвою або ознакою..." />
+        </div>
+      </div>
+
+      <div class="monsters-grid" id="monsters-grid"></div>
+    </section>
+
+    <!-- ARSENAL SECTION -->
+    <section id="arsenal">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Розділ 3 • Інструменти самозахисту</span>
+          <h2>Арсенал кіберзахисту учня</h2>
+        </div>
+      </div>
+
+      <div class="arsenal-grid">
+        <!-- Hygiene Checklist -->
+        <div class="arsenal-card">
+          <h3>🛡️ Чек-лист цифрової гігієни</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Відміть звички, яких ти вже дотримуєшся щодня, щоб дізнатися свій рівень захисту:</p>
+
+          <div class="hygiene-list" id="hygiene-list">
+            <label class="hygiene-item">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>Увімкнено двофакторну автентифікацію (<strong>2FA</strong>) через застосунок-автентифікатор у пошті, Telegram та соцмережах.</span>
+            </label>
+            <label class="hygiene-item">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>Для кожного важливого сайту використовується <strong>унікальний пароль</strong> (від 12 символів) у менеджері паролів.</span>
+            </label>
+            <label class="hygiene-item">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>Операційна система, браузер та застосунки регулярно оновлюються (закриття вразливостей нульового дня).</span>
+            </label>
+            <label class="hygiene-item">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>Не завантажую піратські ігри, «кряки» та підозрілі архіви з неперевірених каналів.</span>
+            </label>
+            <label class="hygiene-item">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>Перед введенням логіна завжди перевіряю точну адресу сайту (URL) та наявність HTTPS.</span>
+            </label>
+            <label class="hygiene-item">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>У публічних Wi-Fi мережах не проводжу банківські платежі та використовую VPN.</span>
+            </label>
+          </div>
+
+          <div class="rank-banner">
+            <span>Твій статус захисту:</span>
+            <span id="hygiene-rank" style="color: var(--peach);">Новачок (0/6)</span>
+          </div>
+        </div>
+
+        <!-- Password Lab & 3-2-1 -->
+        <div class="arsenal-card">
+          <h3>🔐 Лабораторія криптостійкості пароля</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Перевір надійність вигаданого пароля (обчислення відбуваються локально у твоєму браузері):</p>
+
+          <div class="pwd-input-wrap">
+            <input type="text" id="pwd-input" placeholder="Введи тестовий пароль..." autocomplete="off" />
+            <button class="btn-3d btn-teal" id="gen-pwd-btn" type="button">🎲 Згенерувати</button>
+          </div>
+
+          <div class="meter-bar">
+            <div class="meter-fill" id="pwd-meter"></div>
+          </div>
+
+          <div class="pwd-stats">
+            <div class="stat-box">
+              <span>Ентропія пароля</span>
+              <strong id="pwd-entropy">0 біт</strong>
+            </div>
+            <div class="stat-box">
+              <span>Час зламу (Brute-force)</span>
+              <strong id="pwd-time">Миттєво</strong>
+            </div>
+          </div>
+
+          <div class="backup-321">
+            <h4>💾 Золоте правило резервного копіювання «3-2-1»</h4>
+            <p style="font-size: 0.92rem; color: var(--cream);">
+              <strong>3</strong> копії важливих даних • на <strong>2</strong> різних носіях (наприклад, SSD комп'ютера + зовнішній диск) • <strong>1</strong> копія зберігається віддалено (у зашифрованому хмарному сховищі). Це єдиний 100% захист від вірусів-шифрувальників!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICAL CASES SECTION -->
+    <section id="cases">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Розділ 4 • Інтерактивний практикум</span>
+          <h2>Тренажер реальних кібер-ситуацій</h2>
+        </div>
+      </div>
+
+      <div class="cases-wrapper">
+        <div class="case-tabs" id="case-tabs"></div>
+        <div id="case-content"></div>
+      </div>
+    </section>
+
+    <!-- FINAL QUIZ & CERTIFICATE -->
+    <section id="quiz">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Розділ 5 • Підсумковий контроль</span>
+          <h2>Перевірка знань (12-бальна шкала)</h2>
+        </div>
+      </div>
+
+      <div class="quiz-container">
+        <div id="quiz-questions"></div>
+
+        <button class="btn-3d btn-orange" id="submit-quiz-btn" type="button">
+          ✅ Завершити тест та отримати оцінку
+        </button>
+
+        <div class="quiz-result-box" id="quiz-result-box">
+          <h3 id="quiz-score-title" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></h3>
+          <p id="quiz-score-desc" style="color: var(--text-muted);"></p>
+
+          <div class="cert-form">
+            <input type="text" id="student-name" placeholder="Введи прізвище та ім'я учня..." />
+            <input type="text" id="student-class" value="10 клас" style="min-width: 120px; max-width: 140px;" />
+            <button class="btn-3d btn-teal" id="gen-cert-btn" type="button">🏆 Згенерувати сертифікат</button>
+            <a id="download-cert-link" class="btn-3d btn-orange" style="display: none;" download="cyber-monsters-certificate.png">⬇️ Завантажити PNG</a>
+          </div>
+
+          <canvas id="cert-canvas" width="960" height="600"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Освітній вебзастосунок для уроків інформатики у 10 класі • Тема: «Кібер-монстри: Класифікація сучасних загроз та методи їх уникнення»</p>
+  </footer>
+
+  <script>
+    // Helper to generate cute cartoon SVG avatars for each monster in the same palette
+    function makeMonsterAvatar(variant) {
+      const palettes = [
+        { body: '#1CC6C2', belly: '#9AF2EF', horn: '#F26522', stripe: '#FFB37B' },
+        { body: '#F26522', belly: '#FFB37B', horn: '#1CC6C2', stripe: '#9AF2EF' },
+        { body: '#8E6CEF', belly: '#C7B5FF', horn: '#F26522', stripe: '#FFB37B' },
+        { body: '#FF5C77', belly: '#FFB0BE', horn: '#FFC857', stripe: '#FFF8F0' }
+      ];
+      const p = palettes[variant % palettes.length];
+      const type = variant % 4;
+
+      if (type === 0) {
+        // Fluffy spiky monster
+        return `<svg viewBox="0 0 80 80" width="66" height="66">
+          <path d="M22 24 Q14 10 24 4 Q30 14 30 24 Z" fill="${p.horn}"/>
+          <path d="M58 24 Q66 10 56 4 Q50 14 50 24 Z" fill="${p.horn}"/>
+          <polygon points="40,14 48,20 58,16 62,26 72,30 66,40 72,50 62,56 62,66 50,64 40,72 30,64 18,66 18,56 8,50 14,40 8,30 18,26 22,16 32,20" fill="${p.body}"/>
+          <circle cx="31" cy="40" r="4" fill="#1E1924"/>
+          <circle cx="49" cy="40" r="4" fill="#1E1924"/>
+          <path d="M30 51 Q40 61 50 51 Z" fill="#FFF8F0"/>
+        </svg>`;
+      } else if (type === 1) {
+        // Zigzag horn round monster
+        return `<svg viewBox="0 0 80 80" width="66" height="66">
+          <path d="M24 24 L14 16 L20 8 L12 4 L22 4 L30 14 L26 22 Z" fill="${p.horn}"/>
+          <path d="M56 24 L66 16 L60 8 L68 4 L58 4 L50 14 L54 22 Z" fill="${p.horn}"/>
+          <rect x="18" y="18" width="44" height="52" rx="22" fill="${p.body}"/>
+          <ellipse cx="40" cy="52" rx="14" ry="13" fill="${p.belly}"/>
+          <circle cx="31" cy="34" r="3.8" fill="#1E1924"/>
+          <circle cx="49" cy="34" r="3.8" fill="#1E1924"/>
+          <path d="M32 44 Q40 40 48 45" stroke="#FFF8F0" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        </svg>`;
+      } else if (type === 2) {
+        // Antenna monster
+        return `<svg viewBox="0 0 80 80" width="66" height="66">
+          <path d="M28 24 Q20 10 12 13" stroke="${p.body}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="12" cy="13" r="4" fill="${p.horn}"/>
+          <path d="M52 24 Q60 10 68 13" stroke="${p.body}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="68" cy="13" r="4" fill="${p.horn}"/>
+          <path d="M20 38 C20 18, 60 18, 60 38 C64 56, 62 70, 40 70 C18 70, 16 56, 20 38 Z" fill="${p.body}"/>
+          <circle cx="32" cy="39" r="3.8" fill="#1E1924"/>
+          <circle cx="48" cy="39" r="3.8" fill="#1E1924"/>
+          <path d="M33 50 Q40 56 47 50" stroke="#FFF8F0" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        </svg>`;
+      } else {
+        // Cyclops cute monster
+        return `<svg viewBox="0 0 80 80" width="66" height="66">
+          <path d="M36 16 L40 5 L44 16 Z" fill="${p.horn}"/>
+          <rect x="17" y="16" width="46" height="54" rx="23" fill="${p.body}"/>
+          <circle cx="40" cy="36" r="11" fill="#FFF8F0"/>
+          <circle cx="40" cy="36" r="5.5" fill="#1E1924"/>
+          <circle cx="42" cy="34" r="2" fill="#FFF8F0"/>
+          <path d="M29 54 Q40 62 51 54" stroke="#FFF8F0" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        </svg>`;
+      }
+    }
+
+    const MONSTERS = [
+      // MALWARE (8)
+      {
+        id: 1,
+        name: "Ransomware (Вимагач-шифрувальник)",
+        category: "malware",
+        catLabel: "Шкідливе ПЗ",
+        danger: 5,
+        hunt: "Проникає через фішингові вкладення або вразливості ОС і миттєво шифрує всі фото, документи та бази даних криптографічним ключем.",
+        signs: "Файли отримують дивні розширення (.locked, .enc), на робочому столі з'являється вимога сплатити викуп у криптовалюті.",
+        example: "Епідемія WannaCry та NotPetya (2017), що паралізували лікарні, банки й транспорт.",
+        shield: "Регулярні бекапи за правилом 3-2-1 на відключений носій, своєчасні оновлення Windows/macOS та блокування небезпечних вкладень."
+      },
+      {
+        id: 2,
+        name: "Троянський кінь (Trojan)",
+        category: "malware",
+        catLabel: "Шкідливе ПЗ",
+        danger: 4,
+        hunt: "Маскується під корисну програму: безкоштовну гру, «кряк», генератор ключів чи оновлення браузера. Не розмножується сам, а чекає, поки жертва його запустить.",
+        signs: "Антивірус вимикається сам, з'являються невідомі процеси у Диспетчері завдань, зростає вихідний інтернет-трафік.",
+        example: "Троян Emotet, який роками поширювався під виглядом рахунків-фактур у Word.",
+        shield: "Завантажувати софт лише з офіційних сайтів або магазинів застосунків (Microsoft Store, App Store, Google Play)."
+      },
+      {
+        id: 3,
+        name: "Мережевий хробак (Worm)",
+        category: "malware",
+        catLabel: "Шкідливе ПЗ",
+        danger: 5,
+        hunt: "Автономний монстр, якому не потрібна програма-носій: він сам сканує локальну мережу чи інтернет у пошуках непатчених пристроїв і копіює себе туди.",
+        signs: "Різке падіння швидкості мережі, перевантаження маршрутизаторів, одночасне зараження десятків ПК у класі чи офісі.",
+        example: "Хробак Conficker та Stuxnet, що поширювалися навіть через USB-флешки.",
+        shield: "Увімкнений мережевий екран (Firewall), вимкнення автозапуску флешок та встановлення патчів безпеки."
+      },
+      {
+        id: 4,
+        name: "Шпигунське ПЗ (Spyware / Stalkerware)",
+        category: "malware",
+        catLabel: "Шкідливе ПЗ",
+        danger: 4,
+        hunt: "Тихо сидить у фоні смартфона або ПК, читає листування, відстежує GPS-координати, вмикає мікрофон або камеру та передає дані зловмиснику.",
+        signs: "Швидкий розряд батареї без навантаження, нагрів смартфона в режимі спокою, аномальне споживання мобільного трафіку.",
+        example: "Комерційне шпигунське ПЗ Pegasus, здатне заражати смартфони без кліку користувача.",
+        shield: "Перевірка дозволів застосунків (камера, мікрофон, геолокація), регулярний аудит встановлених програм."
+      },
+      {
+        id: 5,
+        name: "Кейлогер (Keylogger)",
+        category: "malware",
+        catLabel: "Шкідливе ПЗ",
+        danger: 4,
+        hunt: "Перехоплює кожне натискання клавіш на клавіатурі та робить знімки екрана в момент введення паролів чи номерів банківських карток.",
+        signs: "Мікрозатримки під час друку тексту, невідомі фонові утиліти в автозавантаженні.",
+        example: "Апаратні USB-перехідники між клавіатурою та ПК або програмні модулі у складі троянів-стілерів.",
+        shield: "Використання менеджера паролів (автозаповнення обходить клавіатурне перехоплення) та апаратних ключів 2FA."
+      },
+      {
+        id: 6,
+        name: "Інфостілер (Infostealer)",
+        category: "malware",
+        catLabel: "Шкідливе ПЗ",
+        danger: 5,
+        hunt: "За лічені секунди викрадає збережені в браузері паролі, файли cookies (активні сесії) та криптогаманці, після чого може самовидалитися.",
+        signs: "Зловмисники входять у ваш Telegram, Gmail чи Steam навіть без запиту коду 2FA — бо вкрали токен сесії.",
+        example: "Стілери RedLine та Lumma, які часто ховають у піратських збірках ігор та читах.",
+        shield: "Не зберігати критичні паролі у браузері без майстер-пароля, завершити всі підозрілі сесії в налаштуваннях акаунтів."
+      },
+      {
+        id: 7,
+        name: "Руткіт (Rootkit)",
+        category: "malware",
+        catLabel: "Шкідливе ПЗ",
+        danger: 5,
+        hunt: "Отримує права адміністратора (root/SYSTEM) і ховається глибоко в ядрі ОС, роблячи інші віруси невидимими для звичайного диспетчера файлів.",
+        signs: "Антивірус не запускається або видає помилку, неможливо змінити налаштування безпеки системи.",
+        example: "TDSS / Alureon, що модифікували завантажувальний сектор жорсткого диска.",
+        shield: "Увімкнений Secure Boot у UEFI/BIOS, перевірка системи завантажувальним антивірусним диском (Rescue Disk)."
+      },
+      {
+        id: 8,
+        name: "Криптоджекер (Cryptojacker)",
+        category: "malware",
+        catLabel: "Шкідливе ПЗ",
+        danger: 3,
+        hunt: "Використовує обчислювальну потужність вашого процесора та відеокарти для прихованого майнінгу криптовалюти на користь хакера.",
+        signs: "Кулери ноутбука шумлять на максимум навіть при відкритому порожньому робочому столі, падає FPS в іграх.",
+        example: "Заражені розширення для браузерів та піратські репаки популярних програм.",
+        shield: "Контроль навантаження CPU/GPU у Диспетчері завдань, видалення невідомих розширень браузера."
+      },
+
+      // SOCIAL ENGINEERING (6)
+      {
+        id: 9,
+        name: "Фішинг (Phishing)",
+        category: "social",
+        catLabel: "Соціальна інженерія",
+        danger: 5,
+        hunt: "Створює точну візуальну копію сайту банку, пошти, Дії чи Telegram і змушує жертву власноруч ввести логін, пароль або дані картки.",
+        signs: "Помилка в доменному імені (наприклад, teiegram.org замість telegram.org), терміновість («Ваш акаунт заблокують через 2 години!»).",
+        example: "Масові розсилки у месенджерах: «Проголосуй за мою племінницю у конкурсі малюнків».",
+        shield: "Завжди перевіряти домен у адресному рядку браузера та ніколи не вводити коди з SMS на сторонніх сайтах."
+      },
+      {
+        id: 10,
+        name: "Спір-фішинг (Цільовий фішинг)",
+        category: "social",
+        catLabel: "Соціальна інженерія",
+        danger: 5,
+        hunt: "На відміну від масового спаму, атакує конкретну людину або клас/школу, використовуючи реальні імена вчителів, друзів чи розклад.",
+        signs: "Лист виглядає максимально персоналізованим і звертається до вас на ім'я та прізвище.",
+        example: "Лист нібито від адміністрації школи з проханням терміново відкрити «оновлений список оцінок.exe».",
+        shield: "Перевіряти незвичні запити через інший канал зв'язку (зателефонувати або запитати особисто)."
+      },
+      {
+        id: 11,
+        name: "Вішинг (Голосовий фішинг)",
+        category: "social",
+        catLabel: "Соціальна інженерія",
+        danger: 4,
+        hunt: "Телефонний дзвінок від «служби безпеки банку», «оператора зв'язку» або «поліції», де шахрай тисне психологічно та вимагає продиктувати CVV-код чи код з SMS.",
+        signs: "Створення штучної паніки («З вашої картки прямо зараз списують гроші!»), заборона класти слухавку.",
+        example: "Дзвінок з проханням «переключити SIM-картку на 5G» шляхом диктування коду підтвердження.",
+        shield: "Негайно покласти слухавку та самостійно перетелефонувати за офіційним номером на звороті банківської картки."
+      },
+      {
+        id: 12,
+        name: "Смішинг (SMS-фішинг)",
+        category: "social",
+        catLabel: "Соціальна інженерія",
+        danger: 4,
+        hunt: "Короткі текстові повідомлення про «посилку, яку не вдалося доставити», «виграш призу» або «державну виплату» з коротким скороченим посиланням.",
+        signs: "Невідомий номер відправника, скорочені посилання (bit.ly, cutt.ly) та вимога оплатити «комісію 15 грн».",
+        example: "Фейкові SMS нібито від поштових операторів про уточнення адреси доставки.",
+        shield: "Перевіряти статус посилок виключно в офіційному мобільному застосунку служби доставки."
+      },
+      {
+        id: 13,
+        name: "Бейтінг (Приманка)",
+        category: "social",
+        catLabel: "Соціальна інженерія",
+        danger: 3,
+        hunt: "Використовує людську цікавість або жадібність: підкинута флешка з підписом «Зарплати 2026» або обіцянка безкоштовних скінів/підписки Nitro.",
+        signs: "Пропозиція занадто вигідна, щоб бути правдою, або фізичний носій знайдено у коридорі/кав'ярні.",
+        example: "Заражені USB-накопичувачі з вбудованим чипом BadUSB, що емулює клавіатуру.",
+        shield: "Ніколи не підключати знайдені флешки до свого пристрою та не вірити в «безкоштовну роздачу ігрової валюти»."
+      },
+      {
+        id: 14,
+        name: "Діпфейк-шахрайство (Deepfake)",
+        category: "social",
+        catLabel: "Соціальна інженерія",
+        danger: 5,
+        hunt: "Використовує генеративний ШІ для підробки голосу або відеокружечка вашого друга/родича з проханням терміново позичити гроші на картку.",
+        signs: "Коротке голосове без можливості підтримати діалог, неприродна міміка, прохання скинути гроші на невідому картку.",
+        example: "Злам акаунта друга у месенджері та генерація голосового повідомлення на основі його старих аудіо.",
+        shield: "Домовитися з близькими про «кодове слово» для екстрених ситуацій або перепитати деталь, яку знаєте лише ви двоє."
+      },
+
+      // NETWORK & WEB THREATS (4)
+      {
+        id: 15,
+        name: "Атака «Людина посередині» (MitM)",
+        category: "network",
+        catLabel: "Мережеві загрози",
+        danger: 4,
+        hunt: "Зловмисник вклинюється між вашим пристроєм і роутером (найчастіше у відкритому Wi-Fi кафе чи вокзалу) та читає весь незашифрований трафік.",
+        signs: "Попередження браузера «Ваше з'єднання не захищене» (помилка SSL-сертифіката), раптовий скид HTTPS на HTTP.",
+        example: "Підроблена точка доступу «Free_Cafe_WiFi» без пароля.",
+        shield: "Не ігнорувати попередження про сертифікати, використовувати VPN у публічних мережах або мобільний інтернет 4G/5G."
+      },
+      {
+        id: 16,
+        name: "DDoS-атака (Відмова в обслуговуванні)",
+        category: "network",
+        catLabel: "Мережеві загрози",
+        danger: 4,
+        hunt: "Тисячі заражених пристроїв (ботнет) одночасно надсилають мільйони запитів на сервер, через що сайт або ігровий сервер «падає».",
+        signs: "Сайт не відкривається (помилка 503/504), величезний пінг у мережевій грі.",
+        example: "Масовані атаки на державні портали, банки та новинні медіа.",
+        shield: "Використання хмарного захисту (Cloudflare), фільтрації трафіку та захист своїх пристроїв, щоб не стати частиною ботнету."
+      },
+      {
+        id: 17,
+        name: "Експлойт нульового дня (Zero-Day)",
+        category: "network",
+        catLabel: "Мережеві загрози",
+        danger: 5,
+        hunt: "Атакує щойно знайдену вразливість у браузері, ОС чи месенджері, для якої розробники ще не встигли випустити оновлення безпеки.",
+        signs: "Приховане зараження пристрою просто після відкриття спеціально сформованої вебсторінки або зображення.",
+        example: "Критичні вразливості у рушіях браузерів (Chromium/WebKit).",
+        shield: "Увімкнене автоматичне оновлення браузера та ОС, принцип найменших привілеїв (працювати не під правами адміністратора)."
+      },
+      {
+        id: 18,
+        name: "DNS-спуфінг (Підміна адрес)",
+        category: "network",
+        catLabel: "Мережеві загрози",
+        danger: 4,
+        hunt: "Підміняє записи в телефонній книзі інтернету (DNS): ви вводите правильну адресу банку, але система перенаправляє вас на IP-адресу шахраїв.",
+        signs: "Навіть при правильно написаній адресі відкривається підозріла сторінка з недійсним сертифікатом.",
+        example: "Злам домашнього Wi-Fi роутера зі стандартним паролем admin/admin і зміна його DNS-серверів.",
+        shield: "Змінити заводський пароль адміністратора на домашньому роутері та використовувати захищений DNS-over-HTTPS (1.1.1.1 або 8.8.8.8)."
+      }
+    ];
+
+    const CASES = [
+      {
+        title: "Кейс 1: Голосування у Telegram",
+        scenario: "Однокласник, з яким ви давно не спілкувалися, надсилає в Telegram повідомлення: «Привіт! Проголосуй, будь ласка, за мою сестру у танцювальному конкурсі, залишилося 10 хвилин!» і додає посилання вигляду vote-dance2026.site. На сайті просять ввести номер телефону та код підтвердження з Telegram.",
+        options: [
+          {
+            text: "Швидко введу номер і код, щоб допомогти однокласнику встигнути до кінця голосування.",
+            correct: false,
+            feedback: "❌ Пастка! Це класичний фішинг для викрадення акаунтів Telegram. Акаунт однокласника вже зламали, а ваш код підтвердження дасть шахраям повний доступ до вашого профілю."
+          },
+          {
+            text: "Не переходитиму за посиланням і зателефоную однокласнику або напишу в інший месенджер, щоб попередити про злам.",
+            correct: true,
+            feedback: "✅ Абсолютно правильно! Справжні голосування ніколи не вимагають код авторизації від вашого месенджера. Перевірка через інший канал зв'язку — найкращий захист."
+          },
+          {
+            text: "Введу номер телефону, але замість коду з Telegram напишу випадкові цифри.",
+            correct: false,
+            feedback: "⚠️ Небезпечно: ви вже розкрили свій номер телефону шахраям на фішинговому ресурсі та можете випадково завантажити шкідливий скрипт."
+          }
+        ]
+      },
+      {
+        title: "Кейс 2: Безкоштовний Wi-Fi у кав'ярні",
+        scenario: "Ти сидиш у кав'ярні та хочеш поповнити мобільний рахунок через банківський застосунок. У списку мереж є відкрита мережа «Cafe_Free_Guest» без пароля. При відкритті браузера з'являється червоне попередження: «Сертифікат безпеки сайту недійсний».",
+        options: [
+          {
+            text: "Натисну «Додатково -> Перейти на сайт (небезпечно)», бо мені треба терміново оплатити.",
+            correct: false,
+            feedback: "❌ Критична помилка! Помилка сертифіката у публічному Wi-Fi — головна ознака атаки «Людина посередині» (MitM). Зловмисник перехопить ваші платіжні дані."
+          },
+          {
+            text: "Вимкну Wi-Fi, увімкну мобільний інтернет 4G/5G і проведу платіж через захищену стільникову мережу.",
+            correct: true,
+            feedback: "✅ Блискуче рішення! Власний мобільний інтернет має вбудоване шифрування оператора та захищає від підміни точки доступу в кафе."
+          },
+          {
+            text: "Перезавантажу телефон і спробую підключитися до того самого відкритого Wi-Fi ще раз.",
+            correct: false,
+            feedback: "⚠️ Перезавантаження не усуне підроблену точку доступу зловмисника."
+          }
+        ]
+      },
+      {
+        title: "Кейс 3: Свіжий «репак» дорогої гри",
+        scenario: "Ти знайшов на форумі архів із новою платною грою безкоштовно. У інструкції написано: «Перед запуском setup.exe обов'язково вимкніть Захисник Windows, бо антивірус помилково реагує на таблетку (кряк)».",
+        options: [
+          {
+            text: "Вимкну антивірус на 5 хвилин, встановлю гру і увімкну захист назад.",
+            correct: false,
+            feedback: "❌ Саме так працює Троянський кінь та Інфостілер! За 5 хвилин без антивіруса програма встигне викрасти всі паролі з браузера та додати себе у винятки захисту."
+          },
+          {
+            text: "Видалю завантажений архів і не вимикатиму антивірус; для безкоштовних ігор скористаюся офіційними роздачами (Epic Games, Steam).",
+            correct: true,
+            feedback: "✅ Правильно! Вимога вимкнути антивірус — майже 100% гарантія наявності шкідливого коду всередині архіву."
+          },
+          {
+            text: "Запущу файл, але відключу інтернет під час встановлення.",
+            correct: false,
+            feedback: "⚠️ Вірус збереже зібрані паролі в прихований файл і відправить їх хакеру, щойно ви знову підключите інтернет."
+          }
+        ]
+      },
+      {
+        title: "Кейс 4: Дзвінок від «оператора зв'язку»",
+        scenario: "Тобі телефонує невідомий номер, представляється інженером мобільного оператора і каже: «Термін дії вашої SIM-картки закінчується сьогодні. Щоб номер не заблокували, назвіть 4-значний код із SMS, який зараз надійде».",
+        options: [
+          {
+            text: "Назву код, адже не хочу втратити свій номер телефону та прив'язані до нього акаунти.",
+            correct: false,
+            feedback: "❌ Це Вішинг! Насправді шахрай ініціював перевипуск вашої SIM-картки (eSIM) або вхід у ваш онлайн-банкінг. Код з SMS — це ключ до ваших фінансів."
+          },
+          {
+            text: "Покладу слухавку: SIM-картки не мають «терміну придатності» з підтвердженням через SMS.",
+            correct: true,
+            feedback: "✅ Вірно! Співробітники мобільних операторів і банків ніколи не запитують коди підтвердження з SMS."
+          },
+          {
+            text: "Попрошу назвати моє прізвище та ім'я, і якщо вгадає — продиктую код.",
+            correct: false,
+            feedback: "⚠️ ПІБ та номер телефону легко знайти у злитих базах даних, тому це не доводить, що телефонує справжній оператор."
+          }
+        ]
+      },
+      {
+        title: "Кейс 5: Спливаюче вікно «Ваш ПК заражено!»",
+        scenario: "Під час пошуку реферату в інтернеті відкривається яскраве вікно на весь екран із гучним звуком сирени: «УВАГА! Виявлено 14 критичних вірусів! Натисніть ОЧИСТИТИ ЗАРАЗ, інакше диск буде видалено через 30 секунд!».",
+        options: [
+          {
+            text: "Швидко натисну кнопку «Очистити зараз», щоб врятувати файли на комп'ютері.",
+            correct: false,
+            feedback: "❌ Це Scareware (ПЗ-лякалка)! Натискання на кнопку завантажить справжній троян на ваш комп'ютер."
+          },
+          {
+            text: "Закрию вкладку браузера комбінацією клавіш Ctrl + W (або через Диспетчер завдань) і не натискатиму нічого на сторінці.",
+            correct: true,
+            feedback: "✅ Ідеальна реакція! Звичайний вебсайт не може сканувати ваш жорсткий диск на віруси — це лише психологічна пастка."
+          },
+          {
+            text: "Натисну маленький хрестик у кутку самого банера на сторінці.",
+            correct: false,
+            feedback: "⚠️ Підступ у тому, що навіть хрестик усередині фейкового банера часто є замаскованим посиланням на завантаження вірусу."
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "1. Який кібер-монстр шифрує всі файли на пристрої жертви та вимагає викуп за ключ розшифрування?",
+        options: ["Adware (Рекламне ПЗ)", "Ransomware (Шифрувальник)", "DDoS-атака", "DNS-спуфінг"],
+        correct: 1
+      },
+      {
+        q: "2. У чому головна відмінність мережевого хробака (Worm) від троянського коня (Trojan)?",
+        options: [
+          "Хробак поширюється мережею самостійно без участі людини, а троян маскується під корисну програму",
+          "Троян не завдає шкоди комп'ютеру, а хробак лише показує рекламу",
+          "Хробак працює тільки на смартфонах, а троян — тільки на Windows",
+          "Між ними немає жодної різниці"
+        ],
+        correct: 0
+      },
+      {
+        q: "3. Як називається метод атаки, заснований на психологічних маніпуляціях людиною, а не на зламі програмного коду?",
+        options: ["Криптоджекінг", "Соціальна інженерія", "Руткіт", "Брутфорс"],
+        correct: 1
+      },
+      {
+        q: "4. Що означає правило резервного копіювання даних «3-2-1»?",
+        options: [
+          "3 паролі, 2 антивіруси, 1 флешка",
+          "3 копії даних на 2 різних носіях, 1 з яких зберігається віддалено (у хмарі)",
+          "3 рази на тиждень очищати кошик, 2 рази на місяць оновлювати Windows",
+          "3 символи у паролі, 2 цифри, 1 велика літера"
+        ],
+        correct: 1
+      },
+      {
+        q: "5. Яка ознака найчастіше вказує на атаку «Людина посередині» (MitM) у публічному Wi-Fi?",
+        options: [
+          "Збільшилася яскравість екрана ноутбука",
+          "Попередження браузера про недійсний сертифікат безпеки (HTTPS)",
+          "Змінилися шпалери робочого столу",
+          "Клавіатура перейшла на англійську розкладку"
+        ],
+        correct: 1
+      },
+      {
+        q: "6. Чим небезпечний Інфостілер (Infostealer), навіть якщо у вас увімкнено 2FA?",
+        options: [
+          "Він фізично виводить з ладу процесор",
+          "Він викрадає файли cookies активних сесій браузера, дозволяючи увійти в акаунт без повторної перевірки",
+          "Він блокує кнопку живлення монітора",
+          "Він видаляє драйвер звукової карти"
+        ],
+        correct: 1
+      },
+      {
+        q: "7. Що таке Вішинг (Vishing)?",
+        options: [
+          "Злам Wi-Fi роутера сусіда",
+          "Телефонне шахрайство з використанням голосових дзвінків і психологічного тиску",
+          "Автоматичне перенаправлення на рекламні сайти",
+          "Прихований майнінг криптовалюти у браузері"
+        ],
+        correct: 1
+      },
+      {
+        q: "8. Який спосіб двофакторної автентифікації (2FA) вважається найнадійнішим?",
+        options: [
+          "Код у звичайному SMS-повідомленні",
+          "Застосунок-автентифікатор (TOTP) або апаратний ключ безпеки (FIDO2)",
+          "Секретне запитання «Дівоче прізвище матері»",
+          "Підтвердження через дзвінок на домашній телефон"
+        ],
+        correct: 1
+      },
+      {
+        q: "9. У чому суть DDoS-атаки на вебсайт?",
+        options: [
+          "Перевантаження сервера величезною кількістю одночасних запитів із ботнету, що робить сайт недоступним",
+          "Крадіжка пароля адміністратора шляхом підбору",
+          "Підміна шрифтів на головній сторінці сайту",
+          "Шифрування жорсткого диска користувача"
+        ],
+        correct: 0
+      },
+      {
+        q: "10. Що потрібно зробити першочергово, якщо ви зрозуміли, що ввели свій пароль на фішинговому сайті?",
+        options: [
+          "Вимкнути комп'ютер з розетки на тиждень",
+          "Негайно змінити пароль на справжньому сайті, увімкнути 2FA та завершити всі активні сесії",
+          "Написати шахраям у відповідь і попросити видалити дані",
+          "Очистити історію переглядів у браузері — цього достатньо"
+        ],
+        correct: 1
+      }
+    ];
+
+    // State
+    let studiedSet = new Set(JSON.parse(localStorage.getItem('cm_studied') || '[]'));
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let activeCaseIdx = 0;
+    let solvedCases = new Set();
+    let lastGrade12 = null;
+
+    // Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('reading-progress').style.width = `${progress}%`;
+    });
+
+    // Board Mode Toggle
+    const boardBtn = document.getElementById('board-toggle');
+    boardBtn.addEventListener('click', () => {
+      document.body.classList.toggle('board-mode');
+      const isBoard = document.body.classList.contains('board-mode');
+      boardBtn.textContent = isBoard ? '💻 Звичайний режим' : '🖥️ Режим дошки';
+    });
+
+    // Render Bestiary
+    function renderMonsters() {
+      const grid = document.getElementById('monsters-grid');
+      const filtered = MONSTERS.filter(m => {
+        const matchCat = currentFilter === 'all' || m.category === currentFilter;
+        const q = searchQuery.toLowerCase().trim();
+        const matchSearch = !q ||
+          m.name.toLowerCase().includes(q) ||
+          m.hunt.toLowerCase().includes(q) ||
+          m.signs.toLowerCase().includes(q) ||
+          m.shield.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(m => {
+        const isStudied = studiedSet.has(m.id);
+        const catClass = m.category === 'malware' ? 'cat-malware' : (m.category === 'social' ? 'cat-social' : 'cat-network');
+        const dots = Array.from({ length: 5 }, (_, i) => `<span class="dot ${i < m.danger ? 'active' : ''}"></span>`).join('');
+
+        return `
+          <article class="monster-card ${isStudied ? 'studied' : ''}">
+            <div class="monster-top">
+              <div class="monster-avatar">${makeMonsterAvatar(m.id)}</div>
+              <div class="monster-meta">
+                <span class="cat-badge ${catClass}">${m.catLabel}</span>
+                <h3>${m.name}</h3>
+              </div>
+            </div>
+
+            <div class="danger-row">
+              <span>Рівень небезпеки:</span>
+              <div class="danger-dots">${dots}</div>
+            </div>
+
+            <div class="monster-block">
+              <strong>🎯 Як полює:</strong>
+              <p>${m.hunt}</p>
+            </div>
+
+            <div class="monster-block">
+              <strong>🚨 Ознаки присутності:</strong>
+              <p>${m.signs}</p>
+            </div>
+
+            <div class="monster-block">
+              <strong>📌 Реальний приклад:</strong>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">${m.example}</p>
+            </div>
+
+            <div class="shield-box">
+              <strong>🛡️ Щит проти монстра:</strong>
+              <p>${m.shield}</p>
+            </div>
+
+            <button class="study-toggle" type="button" onclick="toggleStudied(${m.id})">
+              ${isStudied ? '✅ Вивчено (натисни, щоб зняти)' : '📘 Позначити як вивченого'}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('studied-counter').textContent = `Вивчено: ${studiedSet.size} / ${MONSTERS.length}`;
+    }
+
+    window.toggleStudied = function(id) {
+      if (studiedSet.has(id)) studiedSet.delete(id);
+      else studiedSet.add(id);
+      localStorage.setItem('cm_studied', JSON.stringify([...studiedSet]));
+      renderMonsters();
+    };
+
+    document.getElementById('filter-tabs').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      currentFilter = e.target.dataset.filter;
+      renderMonsters();
+    });
+
+    document.getElementById('monster-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderMonsters();
+    });
+
+    // Hygiene Checklist
+    const hygieneBoxes = document.querySelectorAll('.hygiene-cb');
+    function updateHygieneRank() {
+      const checked = [...hygieneBoxes].filter(c => c.checked).length;
+      const rankEl = document.getElementById('hygiene-rank');
+      let label = 'Новачок';
+      let color = '#FF5C77';
+      if (checked >= 6) { label = 'Кібер-вартовий 🛡️'; color = '#3CD070'; }
+      else if (checked >= 4) { label = 'Захищений користувач 💪'; color = '#1CC6C2'; }
+      else if (checked >= 2) { label = 'Учень безпеки 📘'; color = '#FFC857'; }
+      rankEl.textContent = `${label} (${checked}/6)`;
+      rankEl.style.color = color;
+    }
+    hygieneBoxes.forEach(cb => cb.addEventListener('change', updateHygieneRank));
+
+    // Password Entropy Lab
+    const pwdInput = document.getElementById('pwd-input');
+    function evaluatePassword(pwd) {
+      let pool = 0;
+      if (/[a-z]/.test(pwd)) pool += 26;
+      if (/[A-Z]/.test(pwd)) pool += 26;
+      if (/[0-9]/.test(pwd)) pool += 10;
+      if (/[^A-Za-z0-9]/.test(pwd)) pool += 32;
+
+      const entropy = pwd.length > 0 && pool > 0 ? Math.round(pwd.length * Math.log2(pool)) : 0;
+      document.getElementById('pwd-entropy').textContent = `${entropy} біт`;
+
+      const meter = document.getElementById('pwd-meter');
+      const timeEl = document.getElementById('pwd-time');
+
+      if (entropy === 0) {
+        meter.style.width = '0%';
+        timeEl.textContent = 'Миттєво';
+      } else if (entropy < 40) {
+        meter.style.width = '25%';
+        meter.style.background = '#FF5C77';
+        timeEl.textContent = 'Кілька секунд';
+      } else if (entropy < 60) {
+        meter.style.width = '55%';
+        meter.style.background = '#FFC857';
+        timeEl.textContent = 'Кілька днів';
+      } else if (entropy < 80) {
+        meter.style.width = '80%';
+        meter.style.background = '#1CC6C2';
+        timeEl.textContent = 'Століття';
+      } else {
+        meter.style.width = '100%';
+        meter.style.background = '#3CD070';
+        timeEl.textContent = 'Мільйони років';
+      }
+    }
+
+    pwdInput.addEventListener('input', (e) => evaluatePassword(e.target.value));
+
+    document.getElementById('gen-pwd-btn').addEventListener('click', () => {
+      const words = ['Tiger', 'Kyiv', 'Orbit', 'Pixel', 'Cosmos', 'Falcon', 'Shield', 'Amber'];
+      const syms = ['!', '@', '#', '$', '%', '&', '*'];
+      const w1 = words[Math.floor(Math.random() * words.length)];
+      const w2 = words[Math.floor(Math.random() * words.length)];
+      const num = Math.floor(100 + Math.random() * 900);
+      const s = syms[Math.floor(Math.random() * syms.length)];
+      const generated = `${w1}${s}${num}${w2}`;
+      pwdInput.value = generated;
+      evaluatePassword(generated);
+    });
+
+    // Cases Simulator
+    function renderCases() {
+      const tabsEl = document.getElementById('case-tabs');
+      tabsEl.innerHTML = CASES.map((c, idx) => `
+        <button class="case-tab ${idx === activeCaseIdx ? 'active' : ''} ${solvedCases.has(idx) ? 'solved' : ''}"
+                onclick="selectCase(${idx})" type="button">
+          ${solvedCases.has(idx) ? '✅ ' : ''}${c.title}
+        </button>
+      `).join('');
+
+      const active = CASES[activeCaseIdx];
+      document.getElementById('case-content').innerHTML = `
+        <div class="case-scenario">
+          <strong style="color: var(--peach); display: block; margin-bottom: 0.35rem;">Ситуація для аналізу:</strong>
+          ${active.scenario}
+        </div>
+        <div class="case-options">
+          ${active.options.map((opt, oIdx) => `
+            <button class="case-opt-btn" type="button" onclick="answerCase(${oIdx}, this)">
+              ${opt.text}
+            </button>
+          `).join('')}
+        </div>
+        <div class="case-feedback" id="case-feedback"></div>
+      `;
+    }
+
+    window.selectCase = function(idx) {
+      activeCaseIdx = idx;
+      renderCases();
+    };
+
+    window.answerCase = function(optIdx, btnEl) {
+      const active = CASES[activeCaseIdx];
+      const chosen = active.options[optIdx];
+      const allBtns = document.querySelectorAll('.case-opt-btn');
+      allBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+
+      const fb = document.getElementById('case-feedback');
+      fb.style.display = 'block';
+      fb.textContent = chosen.feedback;
+
+      if (chosen.correct) {
+        btnEl.classList.add('correct');
+        fb.style.background = 'rgba(60, 208, 112, 0.18)';
+        fb.style.border = '2px solid #3CD070';
+        solvedCases.add(activeCaseIdx);
+        renderCases();
+        // Re-display feedback after re-render
+        const newFb = document.getElementById('case-feedback');
+        newFb.style.display = 'block';
+        newFb.textContent = chosen.feedback;
+        newFb.style.background = 'rgba(60, 208, 112, 0.18)';
+        newFb.style.border = '2px solid #3CD070';
+      } else {
+        btnEl.classList.add('wrong');
+        fb.style.background = 'rgba(255, 92, 119, 0.18)';
+        fb.style.border = '2px solid #FF5C77';
+      }
+    };
+
+    // Quiz
+    function renderQuiz() {
+      const container = document.getElementById('quiz-questions');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => `
+        <div class="quiz-question" id="q-box-${qIdx}">
+          <h4>${item.q}</h4>
+          <div class="quiz-options">
+            ${item.options.map((opt, oIdx) => `
+              <label class="quiz-option">
+                <input type="radio" name="quiz_q_${qIdx}" value="${oIdx}" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('submit-quiz-btn').addEventListener('click', () => {
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach((item, qIdx) => {
+        const selected = document.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
+        const box = document.getElementById(`q-box-${qIdx}`);
+        if (selected && Number(selected.value) === item.correct) {
+          correctCount++;
+          box.style.borderColor = '#3CD070';
+        } else {
+          box.style.borderColor = '#FF5C77';
+        }
+      });
+
+      // Ukrainian 12-point scale mapping
+      const scale12 = [1, 2, 3, 4, 5, 6, 8, 9, 11, 12];
+      lastGrade12 = correctCount === 0 ? 1 : scale12[correctCount - 1];
+
+      const resBox = document.getElementById('quiz-result-box');
+      resBox.style.display = 'block';
+      document.getElementById('quiz-score-title').textContent =
+        `Твій результат: ${lastGrade12} балів із 12 (${correctCount} з ${QUIZ_QUESTIONS.length} правильних відповідей)`;
+      document.getElementById('quiz-score-desc').textContent =
+        lastGrade12 >= 10
+          ? 'Високий рівень! Ти впевнено розпізнаєш кібер-монстрів та знаєш методи захисту.'
+          : lastGrade12 >= 7
+          ? 'Достатній рівень! Переглянь картки із червоною рамкою вище, щоб закріпити матеріал.'
+          : 'Початковий рівень. Повернися до бестіарію та пройди тест повторно для кращого результату!';
+
+      resBox.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Certificate Generator (Canvas PNG)
+    document.getElementById('gen-cert-btn').addEventListener('click', () => {
+      const name = (document.getElementById('student-name').value || 'Учень / Учениця').trim();
+      const sClass = (document.getElementById('student-class').value || '10 клас').trim();
+      const grade = lastGrade12 || 12;
+
+      const canvas = document.getElementById('cert-canvas');
+      const ctx = canvas.getContext('2d');
+
+      // Night purple background
+      ctx.fillStyle = '#1E1924';
+      ctx.fillRect(0, 0, 960, 600);
+
+      // Decorative border
+      ctx.strokeStyle = '#F26522';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(24, 24, 912, 552);
+
+      ctx.strokeStyle = '#1CC6C2';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(40, 40, 880, 520);
+
+      // Header badge
+      ctx.fillStyle = '#1CC6C2';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ІНФОРМАТИКА • 10 КЛАС • КІБЕРБЕЗПЕКА', 480, 98);
+
+      // Title
+      ctx.fillStyle = '#FFF8F0';
+      ctx.font = '900 46px sans-serif';
+      ctx.fillText('СЕРТИФІКАТ КІБЕР-ЗАХИСНИКА', 480, 162);
+
+      // Subtitle
+      ctx.fillStyle = '#C7BBD6';
+      ctx.font = '600 22px sans-serif';
+      ctx.fillText('Цим сертифікатом підтверджується, що', 480, 218);
+
+      // Student Name
+      ctx.fillStyle = '#FFB37B';
+      ctx.font = '800 38px sans-serif';
+      ctx.fillText(`${name} (${sClass})`, 480, 276);
+
+      // Line under name
+      ctx.strokeStyle = '#433752';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(210, 294);
+      ctx.lineTo(750, 294);
+      ctx.stroke();
+
+      // Topic
+      ctx.fillStyle = '#FFF8F0';
+      ctx.font = '600 21px sans-serif';
+      ctx.fillText('успішно опанував(ла) теоретичний курс та практичний тренажер за темою:', 480, 344);
+
+      ctx.fillStyle = '#F26522';
+      ctx.font = '800 24px sans-serif';
+      ctx.fillText('«Кібер-монстри: Класифікація сучасних загроз та методи їх уникнення»', 480, 384);
+
+      // Score Badge
+      ctx.fillStyle = '#2B2334';
+      ctx.fillRect(320, 418, 320, 56);
+      ctx.strokeStyle = '#1CC6C2';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(320, 418, 320, 56);
+
+      ctx.fillStyle = '#1CC6C2';
+      ctx.font = '800 24px sans-serif';
+      ctx.fillText(`Результат: ${grade} / 12 балів`, 480, 454);
+
+      // Date footer
+      const today = new Date().toLocaleDateString('uk-UA');
+      ctx.fillStyle = '#C7BBD6';
+      ctx.font = '600 18px sans-serif';
+      ctx.fillText(`Дата видачі: ${today}`, 480, 522);
+
+      canvas.style.display = 'block';
+      const link = document.getElementById('download-cert-link');
+      link.href = canvas.toDataURL('image/png');
+      link.style.display = 'inline-flex';
+    });
+
+    // Init
+    renderMonsters();
+    renderCases();
+    renderQuiz();
+  </script>
+</body>
+</html>
